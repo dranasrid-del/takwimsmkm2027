@@ -17,6 +17,8 @@ h1{font-size:1.5rem;margin:4px 0 12px}button{font:inherit;color:inherit;backgrou
 @media(max-width:700px){.d{min-height:48px}.d .e{display:inline-block;width:7px;height:7px;border:0;border-radius:4px;background:var(--k);font-size:0;padding:0;margin:2px 2px 0 0}}
 </style></head><body><main>
 <h1>Takwim SMK Mergong 2027</h1>
+<input id="q" type="search" placeholder="Cari aktiviti… (cth: mesyuarat)" aria-label="Cari aktiviti" style="box-sizing:border-box;width:100%;font:inherit;padding:8px 12px;margin-bottom:10px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx)">
+<div id="res" aria-live="polite" style="max-height:50vh;overflow:auto;margin-bottom:10px"></div>
 <div class="row" id="filters"></div>
 <div class="row"><button id="p" aria-label="Bulan sebelum">‹</button><h2 id="t"></h2><button id="n" aria-label="Bulan seterusnya">›</button></div>
 <div id="grid"></div><div id="list"></div>
@@ -39,5 +41,10 @@ if(now.toDateString()==new Date(2027,m,d).toDateString())c.classList.add('now');
 if(has){L.append(a);c.tabIndex=0;c.onclick=()=>a.scrollIntoView({behavior:'smooth'});c.onkeydown=e=>{if(e.key=='Enter')c.onclick()}}g.append(c)}
 if(!L.children.length)L.append(el('div','a','Tiada aktiviti untuk dipaparkan.'));
 $('p').disabled=m==0;$('n').disabled=m==11}
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase(),R=$('res');R.textContent='';if(q.length<2)return;let n=0;
+for(const k of Object.keys(E).sort())for(const j in E[k]){const hit=E[k][j].filter(t=>(t+' '+N[j]).toLowerCase().includes(q));if(!hit.length)continue;n++;
+const mo=+k.slice(5,7)-1,d=+k.slice(8),r=col(el('div','a'),j),v=col(el('div','e'),j);v.append(el('small','',N[j]));hit.forEach(t=>v.append(el('div','',t)));r.append(el('strong','',`${d} ${M[mo]}, ${H[new Date(2027,mo,d).getDay()]}`),v);
+r.tabIndex=0;r.style.cursor='pointer';r.onclick=()=>{m=mo;if(!on[j])$('filters').children[j].click();else draw();const a=$(k);if(a)a.scrollIntoView({behavior:'smooth'})};r.onkeydown=e=>{if(e.key=='Enter')r.onclick()};R.append(r)}
+R.prepend(el('div','',n?`${n} hasil ditemui`:'Tiada hasil ditemui.'))};
 $('p').onclick=()=>{m--;draw()};$('n').onclick=()=>{m++;draw()};draw();
 </script></body></html>
